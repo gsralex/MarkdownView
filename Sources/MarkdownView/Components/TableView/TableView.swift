@@ -99,6 +99,8 @@ final class TableView: PlatformView {
     var linkHandler: ((LinkPayload, NSRange, CGPoint) -> Void)?
     /// Opens the full table. Unset, the table presents it in a sheet.
     var expandHandler: ((TableView) -> Void)?
+    /// Told after Copy put the table's Markdown on the pasteboard.
+    var onCopied: (() -> Void)?
     /// Told after a sort changed what the table draws.
     var sortHandler: ((TableView) -> Void)?
 

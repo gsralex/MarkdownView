@@ -29,6 +29,12 @@ open class MarkdownTextView: PlatformView {
         didSet { syncContextViewHandlers() }
     }
 
+    /// Called after an inline table's Copy control has put its Markdown on the
+    /// pasteboard, so the host can confirm it its own way.
+    open var tableCopyHandler: (() -> Void)? {
+        didSet { syncContextViewHandlers() }
+    }
+
     public internal(set) var content: MarkdownContent = .init()
 
     @available(*, deprecated, renamed: "content")

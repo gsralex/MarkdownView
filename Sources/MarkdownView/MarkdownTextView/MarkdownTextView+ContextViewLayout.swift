@@ -95,6 +95,7 @@ extension MarkdownTextView {
 
     private func syncTableView(_ tableView: TableView, with run: TextLabel.LayoutRun) {
         tableView.linkHandler = linkHandler
+        tableView.onCopied = tableCopyHandler
         tableView.textSelectionDelegate = self
         placeContextView(
             tableView,

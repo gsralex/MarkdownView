@@ -37,9 +37,6 @@ struct TableSheetContent {
         return SheetMenuActions(
             copy: {
                 FileExporter.copy(markdown)
-                #if canImport(UIKit) && !os(visionOS)
-                    UINotificationFeedbackGenerator().notificationOccurred(.success)
-                #endif
             },
             download: {
                 guard let view = view() else { return }

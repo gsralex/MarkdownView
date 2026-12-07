@@ -30,7 +30,7 @@ import Foundation
             super.init(frame: frame)
             backgroundColor = .clear
             imageView.contentMode = .center
-            imageView.tintColor = .label
+            imageView.tintColor = .secondaryLabel
             imageView.isUserInteractionEnabled = false
             addSubview(imageView)
             isAccessibilityElement = true
@@ -51,7 +51,7 @@ import Foundation
             }
             let configuration = UIImage.SymbolConfiguration(
                 pointSize: TableHeaderAccessory.glyphSize - 2,
-                weight: .medium,
+                weight: .semibold,
             )
             imageView.image = UIImage(systemName: name, withConfiguration: configuration)
         }
@@ -103,7 +103,7 @@ import Foundation
         override init(frame: CGRect) {
             super.init(frame: frame)
             imageView.imageScaling = .scaleProportionallyDown
-            imageView.contentTintColor = .labelColor
+            imageView.contentTintColor = .secondaryLabelColor
             addSubview(imageView)
             setAccessibilityElement(true)
             setAccessibilityRole(.button)
@@ -126,7 +126,7 @@ import Foundation
             }
             let configuration = NSImage.SymbolConfiguration(
                 pointSize: TableHeaderAccessory.glyphSize - 2,
-                weight: .medium,
+                weight: .semibold,
             )
             let image = NSImage(systemSymbolName: name, accessibilityDescription: nil)
             imageView.image = image?.withSymbolConfiguration(configuration) ?? image

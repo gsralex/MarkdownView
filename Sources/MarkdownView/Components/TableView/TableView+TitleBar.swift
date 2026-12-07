@@ -153,11 +153,9 @@ extension TableView {
 
     func copyTable() {
         FileExporter.copy(markdown())
-        #if canImport(UIKit) && !os(visionOS)
-            UINotificationFeedbackGenerator().notificationOccurred(.success)
-        #endif
         copyControl.setSymbol(TableSymbol.copied)
         schedule(#selector(resetTableCopyFeedback), after: TableTitleBar.copyFeedbackDuration)
+        onCopied?()
     }
 
     @objc func resetTableCopyFeedback() {
