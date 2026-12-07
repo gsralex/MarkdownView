@@ -158,6 +158,8 @@ public struct MarkdownTheme: Equatable, @unchecked Sendable {
             /// Replaces the default trailing menu button. The library still
             /// supplies the copy and download handlers.
             public var menuButtonProvider: ((UIViewController, SheetMenuHandlers) -> UIBarButtonItem)?
+            /// Replaces the default leading close button.
+            public var closeButtonProvider: ((UIViewController) -> UIBarButtonItem)?
         #elseif canImport(AppKit)
             public var closeImage: NSImage?
             public var closeTintColor: NSColor?

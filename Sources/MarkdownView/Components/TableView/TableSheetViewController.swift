@@ -66,14 +66,18 @@
                 systemName: "xmark.circle.fill",
                 withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .regular),
             )
-            let closeItem = UIBarButtonItem(
-                image: closeImage,
-                style: .plain,
-                target: self,
-                action: #selector(closeTapped),
-            )
-            closeItem.tintColor = sheet.closeTintColor
-            navigationItem.leftBarButtonItem = closeItem
+            if let provider = sheet.closeButtonProvider {
+                navigationItem.leftBarButtonItem = provider(self)
+            } else {
+                let closeItem = UIBarButtonItem(
+                    image: closeImage,
+                    style: .plain,
+                    target: self,
+                    action: #selector(closeTapped),
+                )
+                closeItem.tintColor = sheet.closeTintColor
+                navigationItem.leftBarButtonItem = closeItem
+            }
             let actions = content.menuActions(
                 from: { [weak self] in self?.view },
                 close: { [weak self] in self?.dismiss(animated: true) },
