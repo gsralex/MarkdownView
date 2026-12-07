@@ -191,18 +191,15 @@ open class MarkdownTextView: PlatformView {
         didSet { invalidateIntrinsicContentSize() }
     }
 
-    /// True when the content should take `maximumWidth` even if it could be
-    /// narrower — tables need the room to lay their columns out.
-    open var fillsWidth = false {
-        didSet { invalidateIntrinsicContentSize() }
-    }
-
     override open var intrinsicContentSize: CGSize {
         guard maximumWidth > 1 else { return textLabelView.intrinsicContentSize }
         let fitted = textLabelView.sizeThatFits(
             CGSize(width: maximumWidth, height: CGFloat.greatestFiniteMagnitude)
         )
-        let width = fillsWidth ? maximumWidth : min(maximumWidth, ceil(fitted.width))
+        // A table's columns scroll sideways when they do not fit; it always
+        // takes the full width instead of hugging its measured size.
+        let hasTable = contextViews.contains { $0 is TableView }
+        let width = hasTable ? maximumWidth : min(maximumWidth, ceil(fitted.width))
         return CGSize(width: width, height: ceil(fitted.height))
     }
 
