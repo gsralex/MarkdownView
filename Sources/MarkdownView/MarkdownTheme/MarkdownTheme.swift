@@ -129,15 +129,39 @@ public struct MarkdownTheme: Equatable, @unchecked Sendable {
             public var headerBackgroundColor = UIColor.systemGray6
             public var cellBackgroundColor = UIColor.clear
             public var stripeCellBackgroundColor = UIColor.systemGray.withAlphaComponent(0.03)
+            /// Overrides the header's bold body font when set.
+            public var headerFont: UIFont?
+            /// Overrides the header text colour when set.
+            public var headerColor: UIColor?
         #elseif canImport(AppKit)
             public var borderColor = NSColor.separatorColor
             public var headerBackgroundColor = NSColor.windowBackgroundColor
             public var cellBackgroundColor = NSColor.clear
             public var stripeCellBackgroundColor = NSColor.systemGray.withAlphaComponent(0.03)
+            public var headerFont: NSFont?
+            public var headerColor: NSColor?
         #endif
     }
 
     public var table: Table = .init()
+
+    /// Chrome for the sheet a table or code block opens into.
+    public struct Sheet: Equatable, @unchecked Sendable {
+        #if canImport(UIKit)
+            public var closeImage: UIImage?
+            public var closeTintColor: UIColor?
+            public var menuImage: UIImage?
+            public var menuTintColor: UIColor?
+        #elseif canImport(AppKit)
+            public var closeImage: NSImage?
+            public var closeTintColor: NSColor?
+            public var menuImage: NSImage?
+            public var menuTintColor: NSColor?
+        #endif
+        public init() {}
+    }
+
+    public var sheet: Sheet = .init()
 
     public var syntax: Syntax = .init()
 

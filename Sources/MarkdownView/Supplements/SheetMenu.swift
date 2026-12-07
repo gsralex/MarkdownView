@@ -40,7 +40,7 @@ enum SheetMenuSymbol {
     extension UIBarButtonItem {
         /// A bar button that opens Copy, Download and Close.
         @MainActor
-        static func sheetMenu(_ actions: SheetMenuActions) -> UIBarButtonItem {
+        static func sheetMenu(_ actions: SheetMenuActions, image: UIImage? = nil) -> UIBarButtonItem {
             let menu = UIMenu(children: [
                 UIAction(title: TableTitleText.copy, image: UIImage(systemName: TableSymbol.copy)) { _ in
                     actions.copy()
@@ -49,7 +49,7 @@ enum SheetMenuSymbol {
                     actions.download()
                 },
             ])
-            let item = UIBarButtonItem(image: UIImage(systemName: SheetMenuSymbol.menu), menu: menu)
+            let item = UIBarButtonItem(image: image ?? UIImage(systemName: SheetMenuSymbol.menu), menu: menu)
             item.accessibilityLabel = SheetMenuText.more
             return item
         }

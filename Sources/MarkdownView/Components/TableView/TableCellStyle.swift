@@ -29,7 +29,9 @@ struct TableCellStyle {
         }
         let range = NSRange(location: 0, length: attributedText.length)
 
-        if isHeader {
+        if isHeader, let headerFont = theme.table.headerFont {
+            attributedText.addAttribute(.font, value: headerFont, range: range)
+        } else if isHeader {
             attributedText.enumerateAttribute(.font, in: range, options: []) {
                 value, subRange, _ in
                 if let existingFont = value as? PlatformFont {
@@ -40,14 +42,18 @@ struct TableCellStyle {
             }
         }
 
-        attributedText.enumerateAttribute(.foregroundColor, in: range, options: []) {
-            value, subRange, _ in
-            guard value == nil else { return }
-            attributedText.addAttribute(
-                .foregroundColor,
-                value: theme.colors.body,
-                range: subRange,
-            )
+        if isHeader, let headerColor = theme.table.headerColor {
+            attributedText.addAttribute(.foregroundColor, value: headerColor, range: range)
+        } else {
+            attributedText.enumerateAttribute(.foregroundColor, in: range, options: []) {
+                value, subRange, _ in
+                guard value == nil else { return }
+                attributedText.addAttribute(
+                    .foregroundColor,
+                    value: theme.colors.body,
+                    range: subRange,
+                )
+            }
         }
 
         applyParagraphStyle(to: attributedText, alignment: alignment)

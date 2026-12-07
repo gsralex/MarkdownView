@@ -61,16 +61,28 @@
             collectionView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
             view.addSubview(collectionView)
             configureDataSource()
-            navigationItem.leftBarButtonItem = UIBarButtonItem(
-                image: UIImage(systemName: "xmark"),
+            let sheet = content.theme.sheet
+            let closeImage = sheet.closeImage ?? UIImage(
+                systemName: "xmark.circle.fill",
+                withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .regular),
+            )
+            let closeItem = UIBarButtonItem(
+                image: closeImage,
                 style: .plain,
                 target: self,
                 action: #selector(closeTapped),
             )
-            navigationItem.rightBarButtonItem = .sheetMenu(content.menuActions(
-                from: { [weak self] in self?.view },
-                close: { [weak self] in self?.dismiss(animated: true) },
-            ))
+            closeItem.tintColor = sheet.closeTintColor
+            navigationItem.leftBarButtonItem = closeItem
+            let menuItem = UIBarButtonItem.sheetMenu(
+                content.menuActions(
+                    from: { [weak self] in self?.view },
+                    close: { [weak self] in self?.dismiss(animated: true) },
+                ),
+                image: sheet.menuImage,
+            )
+            menuItem.tintColor = sheet.menuTintColor
+            navigationItem.rightBarButtonItem = menuItem
         }
 
         override func viewDidLayoutSubviews() {
