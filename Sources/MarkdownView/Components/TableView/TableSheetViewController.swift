@@ -43,7 +43,6 @@
             order = model.order(for: nil)
             layout = TableSheetLayout(table: content.theme.table)
             super.init(nibName: nil, bundle: nil)
-            title = TableTitleText.table
         }
 
         @available(*, unavailable)
@@ -62,6 +61,12 @@
             collectionView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
             view.addSubview(collectionView)
             configureDataSource()
+            navigationItem.leftBarButtonItem = UIBarButtonItem(
+                image: UIImage(systemName: "xmark"),
+                style: .plain,
+                target: self,
+                action: #selector(closeTapped),
+            )
             navigationItem.rightBarButtonItem = .sheetMenu(content.menuActions(
                 from: { [weak self] in self?.view },
                 close: { [weak self] in self?.dismiss(animated: true) },
@@ -71,6 +76,10 @@
         override func viewDidLayoutSubviews() {
             super.viewDidLayoutSubviews()
             fitColumnsIfNeeded()
+        }
+
+        @objc private func closeTapped() {
+            dismiss(animated: true)
         }
 
         // MARK: - Data

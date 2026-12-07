@@ -59,7 +59,7 @@ final class TableTitleLabel: BarTextLabel {
             textColor = .secondaryLabelColor
         #endif
         setTheme(.default)
-        text = TableTitleText.table
+        text = ""
     }
 
     func setTheme(_ theme: MarkdownTheme) {
@@ -72,9 +72,7 @@ final class TableTitleLabel: BarTextLabel {
         lineHeight + TableTitleBar.verticalPadding * 2
     }
 
-    func setHiddenRowCount(_ count: Int) {
-        text = count > 0 ? TableTitleText.table(hiddenRowCount: count) : TableTitleText.table
-    }
+    func setHiddenRowCount(_: Int) {}
 }
 
 enum TableTitleBar {

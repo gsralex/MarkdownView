@@ -48,9 +48,6 @@ enum SheetMenuSymbol {
                 UIAction(title: TableTitleText.download, image: UIImage(systemName: TableSymbol.download)) { _ in
                     actions.download()
                 },
-                UIAction(title: SheetMenuText.close, image: UIImage(systemName: SheetMenuSymbol.close)) { _ in
-                    actions.close()
-                },
             ])
             let item = UIBarButtonItem(image: UIImage(systemName: SheetMenuSymbol.menu), menu: menu)
             item.accessibilityLabel = SheetMenuText.more
