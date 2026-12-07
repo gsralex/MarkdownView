@@ -71,8 +71,6 @@ final class TableTitleLabel: BarTextLabel {
     var barHeight: CGFloat {
         lineHeight + TableTitleBar.verticalPadding * 2
     }
-
-    func setHiddenRowCount(_: Int) {}
 }
 
 enum TableTitleBar {

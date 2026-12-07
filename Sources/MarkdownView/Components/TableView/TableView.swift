@@ -515,7 +515,6 @@ final class TableView: PlatformView {
         gridView.update(widths: widths, heights: heights)
 
         gridView.setHeaderRow(numberOfRows > 0)
-        titleLabel.setHiddenRowCount(display.rowLimit.hiddenRowCount)
         configureControls(in: cellContainer)
     }
 
