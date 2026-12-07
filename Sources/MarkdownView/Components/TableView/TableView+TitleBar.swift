@@ -88,7 +88,11 @@ enum TableTitleBar {
 
 extension TableView {
     func makeTitleControl(symbol: String, title: String, handler: @escaping () -> Void) -> TableTapControl {
-        let control = TableTapControl()
+        #if canImport(UIKit)
+            let control = TableTapControl(weight: .semibold, tint: .secondaryLabel)
+        #elseif canImport(AppKit)
+            let control = TableTapControl(weight: .semibold, tint: .secondaryLabelColor)
+        #endif
         control.setSymbol(symbol)
         control.setAccessibleTitle(title)
         #if canImport(AppKit) && !targetEnvironment(macCatalyst)
