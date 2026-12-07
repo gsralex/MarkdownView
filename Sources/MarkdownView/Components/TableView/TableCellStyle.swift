@@ -31,6 +31,8 @@ struct TableCellStyle {
 
         if isHeader, let headerFont = theme.table.headerFont {
             attributedText.addAttribute(.font, value: headerFont, range: range)
+        } else if !isHeader, let bodyFont = theme.table.bodyFont {
+            attributedText.addAttribute(.font, value: bodyFont, range: range)
         } else if isHeader {
             attributedText.enumerateAttribute(.font, in: range, options: []) {
                 value, subRange, _ in

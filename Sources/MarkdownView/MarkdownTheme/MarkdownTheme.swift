@@ -133,6 +133,8 @@ public struct MarkdownTheme: Equatable, @unchecked Sendable {
             public var headerFont: UIFont?
             /// Overrides the header text colour when set.
             public var headerColor: UIColor?
+            /// Overrides the body cells' font when set.
+            public var bodyFont: UIFont?
         #elseif canImport(AppKit)
             public var borderColor = NSColor.separatorColor
             public var headerBackgroundColor = NSColor.windowBackgroundColor
@@ -140,6 +142,7 @@ public struct MarkdownTheme: Equatable, @unchecked Sendable {
             public var stripeCellBackgroundColor = NSColor.systemGray.withAlphaComponent(0.03)
             public var headerFont: NSFont?
             public var headerColor: NSColor?
+            public var bodyFont: NSFont?
         #endif
     }
 
