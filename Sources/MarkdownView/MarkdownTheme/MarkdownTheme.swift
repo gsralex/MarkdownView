@@ -105,6 +105,8 @@ public struct MarkdownTheme: Equatable, @unchecked Sendable {
         public var general: CGFloat = 8
         public var list: CGFloat = 8
         public var cell: CGFloat = 32
+        /// Extra space between lines inside one paragraph.
+        public var lineSpacing: CGFloat = 4
         /// Space after every block-level element (paragraphs, headings,
         /// code blocks, tables…). Defaults match the previously hardcoded
         /// 16 pt so existing consumers render unchanged.

@@ -49,7 +49,7 @@ final class BlockProcessor {
         let paragraphStyle = RenderCaches.paragraphStyle(
             paragraphSpacing: theme.spacings.paragraph,
             paragraphSpacingBefore: theme.spacings.headingBefore,
-            lineSpacing: 4,
+            lineSpacing: theme.spacings.lineSpacing,
         )
 
         return buildWithParagraphSync(paragraphStyle: paragraphStyle) {
@@ -78,7 +78,7 @@ final class BlockProcessor {
     ) -> NSAttributedString {
         let paragraphStyle = RenderCaches.paragraphStyle(
             paragraphSpacing: theme.spacings.paragraph,
-            lineSpacing: 4,
+            lineSpacing: theme.spacings.lineSpacing,
         )
         return buildWithParagraphSync(paragraphStyle: paragraphStyle) {
             let rendered = contents.render(
@@ -97,7 +97,7 @@ final class BlockProcessor {
     func processThematicBreak(needsFixAttributes _: inout Bool) -> NSAttributedString {
         let paragraphStyle = RenderCaches.paragraphStyle(
             paragraphSpacing: theme.spacings.paragraph,
-            lineSpacing: 4,
+            lineSpacing: theme.spacings.lineSpacing,
         )
         return buildWithParagraphSync(paragraphStyle: paragraphStyle) {
             let drawingCallback = self.thematicBreakDrawing
@@ -163,7 +163,7 @@ final class BlockProcessor {
         // typesets every document holding a quote twice per update.
         let baseParagraphStyle = RenderCaches.paragraphStyle(
             paragraphSpacing: 8,
-            lineSpacing: 4,
+            lineSpacing: theme.spacings.lineSpacing,
             firstLineHeadIndent: 16,
             headIndent: 16,
         )

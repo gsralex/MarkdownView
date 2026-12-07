@@ -40,6 +40,23 @@ struct MarkdownTextViewIntrinsicWidthTests {
     }
 
     @Test
+    func `Larger line spacing grows the measured height`() {
+        func height(spacing: CGFloat) -> CGFloat {
+            var theme = MarkdownTheme()
+            theme.spacings.lineSpacing = spacing
+            let view = MarkdownTextView()
+            view.theme = theme
+            view.maximumWidth = 200
+            view.setMarkdown(
+                "One two three four five six seven eight nine ten eleven twelve thirteen"
+            )
+            return view.intrinsicContentSize.height
+        }
+
+        #expect(height(spacing: 12) > height(spacing: 4))
+    }
+
+    @Test
     func `A table takes the full maximum width`() {
         let view = MarkdownTextView()
         view.maximumWidth = 300

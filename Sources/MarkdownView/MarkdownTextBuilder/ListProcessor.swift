@@ -77,7 +77,7 @@ final class ListProcessor {
         let indent = CGFloat(item.depth + 1) * ListMarkerLayout.indent
         let paragraphStyle = RenderCaches.paragraphStyle(
             paragraphSpacing: reduceLineSpacing ? theme.spacings.list : theme.spacings.paragraph,
-            lineSpacing: 4,
+            lineSpacing: theme.spacings.lineSpacing,
             firstLineHeadIndent: indent,
             headIndent: indent,
         )
