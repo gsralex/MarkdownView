@@ -134,7 +134,7 @@ final class BlockProcessor {
         // then paints over whatever follows it.
         let paragraphStyle = RenderCaches.paragraphStyle(
             paragraphSpacing: theme.spacings.paragraph,
-            lineSpacing: 4,
+            lineSpacing: theme.spacings.lineSpacing,
             minimumLineHeight: appearance.size.height,
         )
         let text = buildWithParagraphSync(paragraphStyle: paragraphStyle) {
@@ -247,7 +247,7 @@ final class BlockProcessor {
         let appearance = ContextViewAttachment.Appearance.of(tableView)
         let paragraphStyle = RenderCaches.paragraphStyle(
             paragraphSpacing: theme.spacings.paragraph,
-            lineSpacing: 4,
+            lineSpacing: theme.spacings.lineSpacing,
             minimumLineHeight: appearance.size.height,
         )
         let text = buildWithParagraphSync(paragraphStyle: paragraphStyle) {
