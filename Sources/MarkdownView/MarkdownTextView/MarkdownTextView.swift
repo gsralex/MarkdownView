@@ -186,8 +186,24 @@ open class MarkdownTextView: PlatformView {
         }
     #endif
 
+    /// The widest the view may lay out at; zero keeps the default behaviour.
+    open var maximumWidth: CGFloat = 0 {
+        didSet { invalidateIntrinsicContentSize() }
+    }
+
+    /// True when the content should take `maximumWidth` even if it could be
+    /// narrower — tables need the room to lay their columns out.
+    open var fillsWidth = false {
+        didSet { invalidateIntrinsicContentSize() }
+    }
+
     override open var intrinsicContentSize: CGSize {
-        textLabelView.intrinsicContentSize
+        guard maximumWidth > 1 else { return textLabelView.intrinsicContentSize }
+        let fitted = textLabelView.sizeThatFits(
+            CGSize(width: maximumWidth, height: CGFloat.greatestFiniteMagnitude)
+        )
+        let width = fillsWidth ? maximumWidth : min(maximumWidth, ceil(fitted.width))
+        return CGSize(width: width, height: ceil(fitted.height))
     }
 
     open func boundingSize(for width: CGFloat) -> CGSize {
