@@ -74,15 +74,20 @@
             )
             closeItem.tintColor = sheet.closeTintColor
             navigationItem.leftBarButtonItem = closeItem
-            let menuItem = UIBarButtonItem.sheetMenu(
-                content.menuActions(
-                    from: { [weak self] in self?.view },
-                    close: { [weak self] in self?.dismiss(animated: true) },
-                ),
-                image: sheet.menuImage,
+            let actions = content.menuActions(
+                from: { [weak self] in self?.view },
+                close: { [weak self] in self?.dismiss(animated: true) },
             )
-            menuItem.tintColor = sheet.menuTintColor
-            navigationItem.rightBarButtonItem = menuItem
+            if let provider = sheet.menuButtonProvider {
+                navigationItem.rightBarButtonItem = provider(
+                    self,
+                    SheetMenuHandlers(copy: actions.copy, download: actions.download),
+                )
+            } else {
+                let menuItem = UIBarButtonItem.sheetMenu(actions, image: sheet.menuImage)
+                menuItem.tintColor = sheet.menuTintColor
+                navigationItem.rightBarButtonItem = menuItem
+            }
         }
 
         override func viewDidLayoutSubviews() {

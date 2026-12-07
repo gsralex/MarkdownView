@@ -11,6 +11,19 @@ import Foundation
     import AppKit
 #endif
 
+/// The actions a sheet's copy and download handlers run, for hosts that draw
+/// their own menu.
+@MainActor
+public struct SheetMenuHandlers {
+    public let copy: () -> Void
+    public let download: () -> Void
+
+    public init(copy: @escaping () -> Void, download: @escaping () -> Void) {
+        self.copy = copy
+        self.download = download
+    }
+}
+
 /// What the menu at the top trailing corner of a code or table sheet does.
 ///
 /// The block in the document keeps only Copy and Expand; saving a file and

@@ -152,6 +152,9 @@ public struct MarkdownTheme: Equatable, @unchecked Sendable {
             public var closeTintColor: UIColor?
             public var menuImage: UIImage?
             public var menuTintColor: UIColor?
+            /// Replaces the default trailing menu button. The library still
+            /// supplies the copy and download handlers.
+            public var menuButtonProvider: ((UIViewController, SheetMenuHandlers) -> UIBarButtonItem)?
         #elseif canImport(AppKit)
             public var closeImage: NSImage?
             public var closeTintColor: NSColor?
@@ -159,6 +162,20 @@ public struct MarkdownTheme: Equatable, @unchecked Sendable {
             public var menuTintColor: NSColor?
         #endif
         public init() {}
+
+        public static func == (lhs: Sheet, rhs: Sheet) -> Bool {
+            #if canImport(UIKit)
+                lhs.closeImage == rhs.closeImage
+                    && lhs.closeTintColor == rhs.closeTintColor
+                    && lhs.menuImage == rhs.menuImage
+                    && lhs.menuTintColor == rhs.menuTintColor
+            #elseif canImport(AppKit)
+                lhs.closeImage == rhs.closeImage
+                    && lhs.closeTintColor == rhs.closeTintColor
+                    && lhs.menuImage == rhs.menuImage
+                    && lhs.menuTintColor == rhs.menuTintColor
+            #endif
+        }
     }
 
     public var sheet: Sheet = .init()
