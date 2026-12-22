@@ -19,6 +19,7 @@ struct CodeSheetContent {
     /// The code as copied and saved.
     let text: String
     let fileName: String
+    let theme: MarkdownTheme
 
     @MainActor
     init(_ codeView: CodeView) {
@@ -29,6 +30,7 @@ struct CodeSheetContent {
         code = codeView.textView.attributedText
         text = codeView.content
         fileName = CodeFileName.fileName(forLanguage: codeView.language)
+        theme = codeView.theme
     }
 
     /// Copy, Download and Close for the sheet showing this code from `view`.
@@ -105,10 +107,19 @@ enum CodeSheetText {
             textView.frame = view.bounds
             textView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
             view.addSubview(textView)
-            navigationItem.rightBarButtonItem = .sheetMenu(content.menuActions(
+            let actions = content.menuActions(
                 from: { [weak self] in self?.view },
                 close: { [weak self] in self?.dismiss(animated: true) },
-            ))
+            )
+            let sheet = content.theme.sheet
+            if let provider = sheet.menuButtonProvider {
+                navigationItem.rightBarButtonItem = provider(
+                    self,
+                    SheetMenuHandlers(copy: actions.copy, download: actions.download),
+                )
+            } else {
+                navigationItem.rightBarButtonItem = .sheetMenu(actions, image: sheet.menuImage)
+            }
         }
     }
 
