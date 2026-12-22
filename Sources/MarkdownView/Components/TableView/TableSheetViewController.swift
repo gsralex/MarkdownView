@@ -116,15 +116,17 @@
             dataSource?.apply(snapshot(), animatingDifferences: false)
         }
 
-        /// The header section, then one section per body row in `order`.
+        /// One section, rows in display order: header first, then each body row in `order`.
+        /// Flat items let a sort move each row's cells to their new slots.
         private func snapshot() -> Snapshot {
             var snapshot = Snapshot()
             let columns = 0 ..< model.columnCount
-            snapshot.appendSections([TableSheetItem.headerRow])
-            snapshot.appendItems(columns.map { TableSheetItem(row: TableSheetItem.headerRow, column: $0) })
+            snapshot.appendSections([0])
+            snapshot.appendItems(columns.map {
+                TableSheetItem(row: TableSheetItem.headerRow, column: $0)
+            })
             for row in order {
-                snapshot.appendSections([row])
-                snapshot.appendItems(columns.map { TableSheetItem(row: row, column: $0) }, toSection: row)
+                snapshot.appendItems(columns.map { TableSheetItem(row: row, column: $0) })
             }
             return snapshot
         }
@@ -190,11 +192,12 @@
         // MARK: - Sorting
 
         func collectionView(_: UICollectionView, shouldSelectItemAt indexPath: IndexPath) -> Bool {
-            indexPath.section == 0
+            indexPath.section == 0 && indexPath.item < model.columnCount
         }
 
         func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
             collectionView.deselectItem(at: indexPath, animated: false)
+            guard indexPath.item < model.columnCount else { return }
             applySort(TableSort.next(afterTapping: indexPath.item, current: sort))
         }
 
@@ -210,7 +213,9 @@
             #endif
             var next = snapshot()
             // The header shows the new glyph; the rows only move.
-            next.reconfigureItems(next.itemIdentifiers(inSection: TableSheetItem.headerRow))
+            next.reconfigureItems((0 ..< model.columnCount).map {
+                TableSheetItem(row: TableSheetItem.headerRow, column: $0)
+            })
             let width = fittedViewport.width
             let apply = {
                 if width > 0 {
@@ -323,18 +328,23 @@
         }
 
         override func layoutAttributesForItem(at indexPath: IndexPath) -> UICollectionViewLayoutAttributes? {
-            guard indexPath.section < geometry.rowCount, indexPath.item < geometry.columnCount else { return nil }
-            return cellAttributes(row: indexPath.section, column: indexPath.item)
+            guard indexPath.section == 0, geometry.columnCount > 0 else { return nil }
+            let row = indexPath.item / geometry.columnCount
+            let column = indexPath.item % geometry.columnCount
+            guard row < geometry.rowCount else { return nil }
+            return cellAttributes(row: row, column: column)
         }
 
         override func layoutAttributesForDecorationView(
             ofKind kind: String,
             at indexPath: IndexPath,
         ) -> UICollectionViewLayoutAttributes? {
-            guard indexPath.section > 0, indexPath.section < geometry.rowCount else { return nil }
+            guard indexPath.section == 0, indexPath.item > 0, indexPath.item < geometry.rowCount else {
+                return nil
+            }
             return kind == Self.stripeKind
-                ? stripeAttributes(row: indexPath.section)
-                : separatorAttributes(row: indexPath.section)
+                ? stripeAttributes(row: indexPath.item)
+                : separatorAttributes(row: indexPath.item)
         }
 
         /// Scrolling moves the pinned header, so every scroll asks again;
@@ -353,7 +363,8 @@
         }
 
         private func cellAttributes(row: Int, column: Int) -> UICollectionViewLayoutAttributes {
-            let attributes = UICollectionViewLayoutAttributes(forCellWith: IndexPath(item: column, section: row))
+            let item = row * geometry.columnCount + column
+            let attributes = UICollectionViewLayoutAttributes(forCellWith: IndexPath(item: item, section: 0))
             if row == 0 {
                 attributes.frame = geometry.headerFrame(column: column, viewportTop: viewportTop)
                 attributes.zIndex = 2
@@ -367,7 +378,7 @@
         private func stripeAttributes(row: Int) -> UICollectionViewLayoutAttributes {
             let attributes = TableSheetDecorationAttributes(
                 forDecorationViewOfKind: Self.stripeKind,
-                with: IndexPath(item: 0, section: row),
+                with: IndexPath(item: row, section: 0),
             )
             attributes.frame = geometry.rowFrame(row)
             attributes.color = table.stripeCellBackgroundColor
@@ -378,7 +389,7 @@
         private func separatorAttributes(row: Int) -> UICollectionViewLayoutAttributes {
             let attributes = TableSheetDecorationAttributes(
                 forDecorationViewOfKind: Self.separatorKind,
-                with: IndexPath(item: 0, section: row),
+                with: IndexPath(item: row, section: 0),
             )
             let frame = geometry.rowFrame(row)
             attributes.frame = CGRect(x: frame.minX, y: frame.maxY - hairline, width: frame.width, height: hairline)

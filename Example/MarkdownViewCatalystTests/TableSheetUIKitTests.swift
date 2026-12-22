@@ -33,15 +33,17 @@ struct TableSheetUIKitTests {
     }
 
     private func cell(_ sheet: TableSheetViewController, row: Int, column: Int) -> TableSheetCell? {
-        sheet.collectionView.cellForItem(at: IndexPath(item: column, section: row)) as? TableSheetCell
+        sheet.collectionView.cellForItem(
+            at: IndexPath(item: row * 3 + column, section: 0)
+        ) as? TableSheetCell
     }
 
     @Test
     func `Every row and column is laid out, filling the width`() throws {
         let (window, sheet) = try makeSheet()
         let collection = sheet.collectionView
-        #expect(collection.numberOfSections == 5)
-        #expect(collection.numberOfItems(inSection: 0) == 3)
+        #expect(collection.numberOfSections == 1)
+        #expect(collection.numberOfItems(inSection: 0) == 15)
         let width = collection.bounds.width - collection.adjustedContentInset.left - collection.adjustedContentInset.right
         #expect(abs(collection.collectionViewLayout.collectionViewContentSize.width - width) < 0.5)
         let first = try #require(cell(sheet, row: 1, column: 0))
@@ -75,7 +77,7 @@ struct TableSheetUIKitTests {
         sheet.collectionView(sheet.collectionView, didSelectItemAt: header)
         #expect(sheet.sort == nil)
         #expect(sheet.order == [0, 1, 2, 3])
-        #expect(!sheet.collectionView(sheet.collectionView, shouldSelectItemAt: IndexPath(item: 0, section: 1)))
+        #expect(!sheet.collectionView(sheet.collectionView, shouldSelectItemAt: IndexPath(item: 3, section: 0)))
         withExtendedLifetime(window) {}
     }
 
