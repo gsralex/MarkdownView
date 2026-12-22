@@ -35,6 +35,12 @@ open class MarkdownTextView: PlatformView {
         didSet { syncContextViewHandlers() }
     }
 
+    /// Called after an inline code block's Copy control has put its code on the
+    /// pasteboard, so the host can confirm it its own way.
+    open var codeCopyHandler: (() -> Void)? {
+        didSet { syncContextViewHandlers() }
+    }
+
     public internal(set) var content: MarkdownContent = .init()
 
     @available(*, deprecated, renamed: "content")

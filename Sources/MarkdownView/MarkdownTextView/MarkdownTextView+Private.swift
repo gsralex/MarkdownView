@@ -153,6 +153,7 @@ extension MarkdownTextView {
             if let codeView = view as? CodeView {
                 codeView.previewAction = codePreviewHandler
                 codeView.actionProvider = codeBlockActionProvider
+                codeView.onCopied = codeCopyHandler
             } else if let tableView = view as? TableView {
                 tableView.linkHandler = linkHandler
                 tableView.onCopied = tableCopyHandler

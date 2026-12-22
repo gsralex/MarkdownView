@@ -105,6 +105,9 @@ final class CodeView: PlatformView {
 
     // MARK: CONTENT -
 
+    /// Told after Copy put the block's text on the pasteboard.
+    var onCopied: (() -> Void)?
+
     var previewAction: ((String?, NSAttributedString) -> Void)? {
         didSet {
             guard (oldValue == nil) != (previewAction == nil) else { return }
@@ -282,6 +285,7 @@ final class CodeView: PlatformView {
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
             #endif
             showCopyFeedback()
+            onCopied?()
         }
 
         @objc func handlePreview(_: UIButton) {
@@ -300,6 +304,7 @@ final class CodeView: PlatformView {
             pasteboard.clearContents()
             pasteboard.setString(content, forType: .string)
             showCopyFeedback()
+            onCopied?()
         }
 
         @objc func handlePreview(_: Any?) {
