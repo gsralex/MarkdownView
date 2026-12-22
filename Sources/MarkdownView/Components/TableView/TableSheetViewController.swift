@@ -221,13 +221,19 @@
                 if width > 0 {
                     self.layout.geometry = self.geometry(viewportWidth: width)
                 }
-                self.dataSource?.apply(next, animatingDifferences: animated)
+                self.dataSource?.apply(next, animatingDifferences: false)
+                self.collectionView.layoutIfNeeded()
             }
-            if animated {
+            guard animated else {
                 apply()
-            } else {
-                UIView.performWithoutAnimation(apply)
+                return
             }
+            UIView.transition(
+                with: collectionView,
+                duration: 0.2,
+                options: [.transitionCrossDissolve, .allowUserInteraction],
+                animations: apply
+            )
         }
     }
 
